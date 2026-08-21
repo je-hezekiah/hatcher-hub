@@ -8,13 +8,13 @@ export function FeaturedAgents() {
     <section id="agents" className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
       <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <p className="text-sm font-medium text-primary">Examples</p>
+          <p className="text-sm font-medium text-primary">Directory</p>
           <h2 className="mt-2 text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
-            Example agent templates
+            Builder templates &amp; examples
           </h2>
           <p className="mt-2 text-pretty text-sm leading-relaxed text-muted-foreground">
-            These are demo examples to illustrate what a Hatcher-native agent
-            can look like — not live or verified products.
+            Status labels are scoped to the evidence shown on each page. Pilot
+            validation is not a claim of production readiness or future results.
           </p>
         </div>
         <a
@@ -39,7 +39,9 @@ export function FeaturedAgents() {
                   <Icon className="h-5 w-5" />
                 </span>
                 <span className="rounded-full border border-primary/30 bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary">
-                  Example Template
+                  {agent.status === 'pilot-validated'
+                    ? 'Phase B Pilot Validated'
+                    : 'Example Template'}
                 </span>
               </div>
               <h3 className="mt-5 text-lg font-semibold">{agent.name}</h3>
@@ -67,7 +69,9 @@ export function FeaturedAgents() {
                   nativeButton={false}
                   render={<Link href={`/agents/${agent.slug}`} />}
                 >
-                  View details
+                  {agent.status === 'pilot-validated'
+                    ? 'View validation'
+                    : 'View details'}
                 </Button>
                 <Button
                   className="w-full"

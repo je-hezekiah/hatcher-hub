@@ -15,8 +15,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: 'Hatcher Hub — Discover & Create Hatcher-Native AI Agents',
   description:
-    'An independent community directory for Hatcher-native AI agents built on OpenClaw and Hermes in the Solana ecosystem. Discover example templates and create your own agents.',
-  generator: 'v0.app',
+    'An independent community directory for builder-owned Hatcher-native AI agents and scoped pilot validation evidence in the Solana ecosystem.',
 }
 
 export const viewport: Viewport = {

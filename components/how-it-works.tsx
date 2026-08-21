@@ -5,13 +5,13 @@ const steps = [
     icon: Search,
     title: 'Discover',
     description:
-      'Browse agents by category and capability, and explore example templates to see how Hatcher-native agents are built.',
+      'Browse builder-owned templates and examples by category, capability, and clearly scoped validation status.',
   },
   {
     icon: MousePointerClick,
-    title: 'Configure',
+    title: 'Review',
     description:
-      'Connect your wallet, set parameters, and preview behavior. Agents run natively on OpenClaw and Hermes.',
+      'Inspect the pinned release, safe defaults, risk limits, and available evidence before creating your own deployment.',
   },
   {
     icon: Rocket,

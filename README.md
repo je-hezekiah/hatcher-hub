@@ -6,12 +6,13 @@ An independent, community-built directory for Hatcher-native AI agents built on 
 [https://hatcher-hub.vercel.app](https://hatcher-hub.vercel.app)
 
 ## Overview
-Hatcher Hub is a focused discovery layer for the Hatcher ecosystem. It helps users find example agent templates and gives builders a simple way to submit their work for review.
+Hatcher Hub is a focused discovery layer for the Hatcher ecosystem. It helps users find builder-owned templates and examples, inspect scoped validation evidence, and submit their work for review.
 
 This is an independent community project and is **not operated by Hatcher Labs**.
 
 ## Current Scope (MVP)
-- Curated example agent templates
+- Curated builder-owned templates and examples
+- Scoped status labels and validation evidence
 - Clear categories
 - Individual agent pages
 - Simple builder submission flow
@@ -23,7 +24,7 @@ This is an independent community project and is **not operated by Hatcher Labs**
 - Vercel
 
 ## Status
-MVP landing page is live. Current agents are demo/example templates only.
+MVP landing page is live. Momentum Trader is listed as a builder-owned Phase B2 pilot-validated template; the remaining agents are clearly marked examples.
 
 ## Contact
 - Name: Joe-Thomas Prince
