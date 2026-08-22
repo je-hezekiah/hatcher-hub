@@ -113,8 +113,8 @@ Persist idempotency state before mutation and reconcile every receipt.`,
       href: 'https://x.com/Rbornn1',
     },
     release: {
-      version: '62929d8',
-      href: 'https://github.com/je-hezekiah/momentum-trader/tree/62929d8529f365a12cf5d57bdb69a61c8cff5ddf',
+      version: 'v1.1.2',
+      href: 'https://github.com/je-hezekiah/momentum-trader/releases/tag/v1.1.2',
     },
     validation: {
       title: 'Controlled Phase B2 pilot',

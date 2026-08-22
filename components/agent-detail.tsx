@@ -92,7 +92,7 @@ export function AgentDetail({ agent }: { agent: Agent }) {
         {agent.release ? (
           <InfoCard
             icon={<GitBranch className="h-5 w-5" />}
-            label="Pinned source"
+            label="Pinned release"
             value={agent.release.version}
             href={agent.release.href}
           />
@@ -246,7 +246,7 @@ export function AgentDetail({ agent }: { agent: Agent }) {
               nativeButton={false}
               render={<a href={agent.release.href} target="_blank" rel="noopener noreferrer" />}
             >
-              View pinned source
+              View pinned release
               <ExternalLink className="h-4 w-4" />
             </Button>
           ) : null}
