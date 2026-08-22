@@ -1,6 +1,7 @@
 import { LineChart, Users, Telescope, type LucideIcon } from 'lucide-react'
 
 export type Framework = 'OpenClaw' | 'Hermes' | 'Both'
+export type AgentStatus = 'example' | 'pilot-validated'
 
 export type AgentFeature = {
   title: string
@@ -12,11 +13,24 @@ export type AgentTemplate = {
   configuration: string
 }
 
+export type AgentLink = {
+  label: string
+  value: string
+  href?: string
+}
+
+export type AgentValidation = {
+  title: string
+  summary: string
+  evidence: AgentLink[]
+  disclaimer: string
+}
+
 export type Agent = {
   slug: string
   name: string
   tagline: string
-  verified: boolean
+  status: AgentStatus
   category: string
   tags: string[]
   framework: Framework
@@ -24,66 +38,117 @@ export type Agent = {
   features: AgentFeature[]
   template: AgentTemplate
   icon: LucideIcon
+  builder?: {
+    name: string
+    handle: string
+    href: string
+  }
+  release?: {
+    version: string
+    href: string
+  }
+  validation?: AgentValidation
 }
 
 export const agents: Agent[] = [
   {
     slug: 'momentum-trader',
     name: 'Momentum Trader',
-    tagline: 'Autonomous on-chain execution',
-    verified: false,
+    tagline: 'Capped SOL/USDC momentum template',
+    status: 'pilot-validated',
     category: 'DeFi & Trading',
-    tags: ['Trading', 'Solana', 'Automation'],
+    tags: ['SOL/USDC', 'Long-only', '5m OHLCV'],
     framework: 'OpenClaw',
     description: [
-      'Momentum Trader is an autonomous dual-direction trading agent inspired by tools like Trojan and BonkBot. It continuously monitors Solana memecoins and major pairs, identifies momentum entries, and manages risk with dynamic stop-losses.',
-      'Built to run unattended, the agent applies configurable position sizing, slippage guards, and cooldown windows so it can react to fast-moving markets while staying within the risk limits you define.',
+      'Momentum Trader is a builder-owned OpenClaw template for selective SOL/USDC long entries confirmed by genuine timestamped five-minute price and volume data.',
+      'Its validated pilot envelope is deliberately narrow: one position, a $10 maximum notional, 75 bps maximum slippage, a single fixed 8% stop-loss, durable idempotency, and post-transaction reconciliation. Live execution ships disabled by default.',
     ],
     features: [
       {
-        title: 'Momentum detection',
+        title: 'Five-minute confirmation',
         description:
-          'Scans price action and volume across Solana pairs to surface high-conviction entries in real time.',
+          'Requires a clean SOL/USDC momentum breakout and volume confirmation from genuine timestamped 5m OHLCV data.',
       },
       {
-        title: 'Dynamic risk management',
+        title: 'Hard pilot limits',
         description:
-          'Automatic stop-losses, trailing exits, and per-trade position sizing keep drawdowns in check.',
+          'Enforces one long position, a $10 notional cap, 75 bps slippage, a $2 realized daily-loss limit, and one fixed 8% stop.',
       },
       {
-        title: 'Dual-direction execution',
+        title: 'Idempotent execution',
         description:
-          'Enters both long and short setups with slippage protection and configurable cooldowns.',
+          'Persists a UUID and request fingerprint before mutation, then reconciles the durable receipt before changing position state.',
       },
       {
-        title: 'On-chain settlement',
+        title: 'On-chain pilot evidence',
         description:
-          'Executes directly on Solana with fast confirmation and transparent, verifiable fills.',
+          'Completed one capped Hatcher-supervised entry-to-exit cycle with both Solana transactions confirmed and reconciled.',
       },
     ],
     template: {
-      prompt: `You are Momentum Trader, an autonomous Solana trading agent.
-Monitor the configured token pairs for momentum breakouts.
-Enter positions only when volume and price confirm the trend.
-Always attach a stop-loss and respect the max position size.
-Report every action with the reasoning behind it.`,
+      prompt: `You are Momentum Trader, a capped SOL/USDC momentum agent.
+Use genuine timestamped 5-minute OHLCV and volume data.
+Consider long entries only when price and volume confirm a clean breakout.
+Enforce one position, a $10 cap, 75 bps slippage, and one fixed 8% stop.
+Persist idempotency state before mutation and reconcile every receipt.`,
       configuration: `{
+  "mode": "paper",
   "network": "solana-mainnet",
-  "pairs": ["SOL/USDC", "BONK/SOL"],
-  "max_position_usd": 500,
+  "pairs": ["SOL/USDC"],
+  "max_position_usd": 10,
+  "max_open_positions": 1,
+  "max_daily_realized_loss_usd": 2,
   "stop_loss_pct": 8,
-  "trailing_stop": true,
+  "trailing_stop": false,
   "slippage_bps": 75,
-  "cooldown_seconds": 120
+  "allow_short": false,
+  "allow_live_execution": false,
+  "kill_switch": true
 }`,
     },
     icon: LineChart,
+    builder: {
+      name: 'Reborn',
+      handle: '@Rbornn1',
+      href: 'https://x.com/Rbornn1',
+    },
+    release: {
+      version: 'v1.1.2',
+      href: 'https://github.com/je-hezekiah/momentum-trader/releases/tag/v1.1.2',
+    },
+    validation: {
+      title: 'Controlled Phase B2 pilot',
+      summary:
+        'One capped SOL/USDC long cycle completed under Hatcher supervision. The entry and exit were confirmed on Solana and reconciled against final wallet balances.',
+      evidence: [
+        {
+          label: 'Entry',
+          value: '9.978683 USDC → 0.118663549 SOL',
+          href: 'https://solscan.io/tx/nUFMBL1EaCuqUeGwD9HrRNVgj1TnXYtUdWBgJUiFcMcJfMUyCBLB3TnAD4h9oa3XHmoFYZKhq6J6oGJK5ed8kxC',
+        },
+        {
+          label: 'Exit',
+          value: '0.118663549 SOL requested · 0.118639817 swapped after fees → 10.239204 USDC',
+          href: 'https://solscan.io/tx/3r44vXZq3s9rsv9wMYe5KVRaGpJkQgQpB5hxjewE62jfnhFZMyYe7a2hi7tZvJmDGWMxu3go5wzRBKNjdjMWLsPv',
+        },
+        {
+          label: 'Test result',
+          value: '+0.260521 USDC (+2.61%)',
+        },
+        {
+          label: 'Safety state',
+          value: 'Flat · schedule off · kill switch active',
+        },
+      ],
+      disclaimer:
+        'This validates one supervised pilot cycle and the tested safety path. It is not a performance guarantee, an audit, or a claim of production readiness.',
+    },
   },
   {
     slug: 'community-ops',
     name: 'Community Ops',
     tagline: 'Always-on community ops',
-    verified: false,
+    status: 'example',
     category: 'Community & Social',
     tags: ['Community', 'Social', 'Growth'],
     framework: 'Hermes',
@@ -133,7 +198,7 @@ Escalate anything sensitive to a human moderator.`,
     slug: 'alpha-scout',
     name: 'Alpha Scout',
     tagline: 'Signal from the noise',
-    verified: false,
+    status: 'example',
     category: 'Research & Data',
     tags: ['Research', 'Analytics', 'Solana'],
     framework: 'Both',
